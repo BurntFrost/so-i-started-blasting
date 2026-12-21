@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "Current checked-in asset baseline; original byte-for-byte toolchain provenance is not asserted.",
-  "verifiedAt": "2026-11-01",
+  "verifiedAt": "2026-12-21",
   "tools": {
     "blender": "5.2.1 LTS (build 2026-08-25)",
     "gltf-transform": "4.5.0",
@@ -77,244 +77,244 @@
       "bytes": 348276
     },
     "dist/assets/audio/2012-collapse.mp3": {
-      "sha256": "e43063e59f0b7db7bfc567aee0ed922be6c2ee2c74092171fd9549691493cabe",
-      "bytes": 41003
+      "sha256": "17600caa090a64f74bd66b295ddb44cb43e6e51254615b33b8ce880d26156757",
+      "bytes": 65245
     },
     "dist/assets/audio/2012-rupture.mp3": {
-      "sha256": "550df4cc2cb7c8e81270db861f07dead230088e40a8ea59f0534377f8fd16ba5",
-      "bytes": 65244
+      "sha256": "d0906e24b6d3f6e06b9de18add297f4830a8efb5cc1d7ac390893f2995648587",
+      "bytes": 97010
     },
     "dist/assets/audio/armageddon-countdown.mp3": {
-      "sha256": "713677a7dcd22127d80fb31851ff619a414b002ab2055b5e76c8faba573dd04b",
-      "bytes": 42674
+      "sha256": "87ff2101ab71ef0c94cabdeea710759842770bfd3f71dfa0eb6f84778a3568cb",
+      "bytes": 48945
     },
     "dist/assets/audio/armageddon-detonation.mp3": {
-      "sha256": "8c0ef8d2664c853463fba5e70f819cc8997dfcc169c9d19de363a888f89d2d4c",
-      "bytes": 81127
+      "sha256": "96b9636f86a4a46e0cdf8e30b341e893f9e84e15607b78a9f305606e02001670",
+      "bytes": 81128
     },
     "dist/assets/audio/armageddon-flyby.mp3": {
-      "sha256": "9e5f6e7be42b32dbbfb68af055d8faaa857a4d559eb7e80ed72a93aedbfc9b06",
-      "bytes": 33061
+      "sha256": "ed000984ba0e625d38f1460e7ac7b9e964bb30de3efecbd5d76b65a6804ca631",
+      "bytes": 28465
     },
     "dist/assets/audio/bed-2012.mp3": {
-      "sha256": "1be63ae0825012ff5855c2dcb04ec0fca2f33e0b96d3f3cd21b26581775762b0",
-      "bytes": 481114
+      "sha256": "26d26feacf072af9f15395930c00c0bd7a41370779fb0c3c1e6e4025743ff3e0",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-armageddon.mp3": {
-      "sha256": "e43778e09ac6b69107623afcab695661e6faa5c95414194736da664859c71468",
-      "bytes": 481114
+      "sha256": "5965b5f9882bc67a984efc0a54a8d5ce98b21c8c8d669b541f95aaea43dbe1af",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-dantes-peak.mp3": {
-      "sha256": "b60737c5a9e06004154ba3142a1560aca0cfcbe2e8d78964048b8c35b80f2abf",
-      "bytes": 481114
+      "sha256": "d8089fe255478aa02ad3c3531bab61bc2356125cef6ce160f14ff735ae8c1afa",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-day-after-tomorrow.mp3": {
-      "sha256": "869f4a6afe2a7ca493ca0dd93b67878ce57f5662811c7d260caf1d5cb8517606",
-      "bytes": 481114
+      "sha256": "90ec2eb35dff9aaa90333ca7f71607ad2093f97ba002f7f226141fcac23883d1",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-day-the-earth-stood-still.mp3": {
-      "sha256": "c19d4e7c8d25346f2fc0d83d611f8098678670c35275b1abe8d26247b6fdd7d2",
-      "bytes": 481114
+      "sha256": "6fc2b4d7bfb6c92e068bd7d2de502eb73bfb23a45e3ffb678a447b04b3866f1c",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-deep-impact.mp3": {
-      "sha256": "bc57e3b216115b01f1242abe35f8f0dadad3de8ad63f25828f68132cbc1fa260",
-      "bytes": 481114
+      "sha256": "87f3b7f2dcba6a9a34bceee8a54d484276e983c2a0639f766a805c11ef1b3d3e",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-evangelion.mp3": {
-      "sha256": "8ab23c4b336343333ba0d96d919fc33e897331031dac45f3a2785b92f061960c",
-      "bytes": 481114
+      "sha256": "9a95a86f6acc95a9975da47d568e44bdf07524ca27eb936cdd004f8410db48ee",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-gravity.mp3": {
-      "sha256": "6296e4192ce5103bd22f8cccc4545fd49958e6db5cac9c5908f23e9af4b09056",
-      "bytes": 481114
+      "sha256": "754dd1f8713d3c2ad743ca116254b5a1e5d44efcbc42a707fd1ca5d6e5bb2aea",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-independence-day.mp3": {
-      "sha256": "10a2245b212261a9707c7d5c6bd372ebbd264c0fe929fb0a824e4ec37fd3b568",
-      "bytes": 481114
+      "sha256": "6756b34a4d6a9d7fa53d4ec1ad6396cbbf18d6686b2b3e68acca62813813bfac",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-interstellar.mp3": {
-      "sha256": "92bce3bfdffdad3fc6d9b041882114a281781a2c36ae2306efd25f0db8b731f6",
-      "bytes": 481114
+      "sha256": "0b26b69de597e370f0efcf87ff1e9560d7c61ff834cd47f0d0f00a9fe19dc2a0",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-knowing.mp3": {
-      "sha256": "e4519f8fd764a84fd9886ba7c1fd2573fec0b59d1fad8b60a3408c2dfb8109a4",
-      "bytes": 481114
+      "sha256": "5b317d4be31ee889c1a8d25056cbf7ba8690fce402de5f89ba3c10f50b148584",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-terminator-2.mp3": {
-      "sha256": "8548a30616972e57d4bf024e554b3fd36e587c5e06f61e0c2565a99ac1f3c3a8",
-      "bytes": 481114
+      "sha256": "021b5d1f7bd16f04e0b489d11d12767720be28e0b0736e38f6e5896112d1ffc5",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-twister.mp3": {
-      "sha256": "37f128a719a0a5fe2c6f0ecd74961b512f9a89be189b4bbe325b8e68fe428613",
-      "bytes": 481114
+      "sha256": "1fb0056c51fafd7d207939fd644a76b314f6358d7e2ae28280c8f6d5c0a11a81",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-wandering-earth.mp3": {
-      "sha256": "47a2992e39ba7a6b7a579eb21462cdeedba56ce748fab9c30ed66ca1d3a3200f",
-      "bytes": 481114
+      "sha256": "20b15b457d3f0c514c61dc1cf51017ac6140b039aeb936d22bdd0a9de14cd711",
+      "bytes": 481115
     },
     "dist/assets/audio/bed-war-of-the-worlds.mp3": {
-      "sha256": "17a13101fe91eb0581d9a593023295e0a88b093eeabe6772cf92a681e345ede4",
-      "bytes": 481114
+      "sha256": "c7197de01091b5877c7a22938c3d5156740f87914e4d611bb202b58d408cded8",
+      "bytes": 481115
     },
     "dist/assets/audio/dantes-peak-eruption.mp3": {
-      "sha256": "d09c235d8bfed537a17bcd866ac872a25bc35f6d0e2c5a029d6f10f9337e867d",
-      "bytes": 81127
+      "sha256": "8cb674e9b3a59dd45e890ef31c99b08a42a0716551381fb255b37c28cffd10a5",
+      "bytes": 94084
     },
     "dist/assets/audio/dantes-peak-lightning.mp3": {
-      "sha256": "7f3dac92d9e6c321a8ae27850d171925e03c882f4a71eba16f8045ec4025eada",
-      "bytes": 41003
+      "sha256": "c3d7326bc0716f896141b8a459e0ddedc3654d3587c4248f0dc90749ae1c9f49",
+      "bytes": 33062
     },
     "dist/assets/audio/dantes-peak-surge.mp3": {
-      "sha256": "d7cdabad67070a3359c4159f2430e9bd58068e1a61a5fba9372f0604f61ca6f9",
-      "bytes": 81127
+      "sha256": "04e78f14c11044069e3c290df888e51bc7c86c43410803160c07681057f4e271",
+      "bytes": 81128
     },
     "dist/assets/audio/day-after-tomorrow-freeze.mp3": {
-      "sha256": "84ef2017fa1a6d00ba36fddedaa69cfb5cd1a4c5ab73d17ddf8a485ca1b0f499",
-      "bytes": 65244
+      "sha256": "86c71a97ab0fc6b972b6760944f1f1ed3f3a706d663ffb9046100ab0103c2e30",
+      "bytes": 81128
     },
     "dist/assets/audio/day-after-tomorrow-pressure.mp3": {
-      "sha256": "98b3848fe2fcb202d5c8a54928802370d235ed8bc2126a7dd9fb060885359026",
-      "bytes": 48944
+      "sha256": "49ffb8c27e27a62330e6ab7ff1d0f65bd8ff2d4c8a0f538d00e38decc3d2f427",
+      "bytes": 56886
     },
     "dist/assets/audio/day-after-tomorrow-thunder.mp3": {
-      "sha256": "ffd61f890af76fb0dfcfd920618ec49af46b8a3a3b9baef698a43e2d7ab2acc1",
-      "bytes": 65244
+      "sha256": "829db7220643f49fd19d42809a6d161c7aa6b0a35f2afb2c5cf8a3fe3bbd2ec2",
+      "bytes": 55632
     },
     "dist/assets/audio/day-the-earth-stood-still-ascent.mp3": {
-      "sha256": "4c9cea364a6d0571ebdb3cd42a07e69e2e7dd4a8012763e8452fcb8c448caf74",
-      "bytes": 48944
+      "sha256": "c81cd67d237d2f27727f2be7a235a51b7233baa2cfb55d1bacb892234f65fcfc",
+      "bytes": 48945
     },
     "dist/assets/audio/day-the-earth-stood-still-landing.mp3": {
-      "sha256": "612eb88fbefc3ffbc85c7feb8e0b85eb341a88c80d78bb255b690c8ab0bc97c5",
-      "bytes": 65244
+      "sha256": "f0b6753f4d47ecfd0bf9dfad0cb357de2b3620a46ceeb049e7b112936e333697",
+      "bytes": 65245
     },
     "dist/assets/audio/day-the-earth-stood-still-swarm.mp3": {
-      "sha256": "16038321ab63e4ad383631a55ebee3ce702dce8e7cfb5ae78798037cc88187da",
-      "bytes": 56885
+      "sha256": "0f168a6e6b609d7304237981e9fce412fed38aaef2720908aed86a9491987cca",
+      "bytes": 97010
     },
     "dist/assets/audio/day-the-earth-stood-still-visor.mp3": {
-      "sha256": "5bcf0781d992df1c94f35cf8581d22b3b7fa2c693502d026507bc7f0f449ecf5",
-      "bytes": 41003
+      "sha256": "0d2a3650c8982355f54f084dcfd12dc286508908bada42fcb2d2376ee60d56ea",
+      "bytes": 41004
     },
     "dist/assets/audio/deep-impact-entry.mp3": {
-      "sha256": "a9406dbd5481717701fa96fba3234735e3f9cac99e11c88cd380bf80d78f645e",
-      "bytes": 48944
+      "sha256": "dd40656b38e6395ac6681b71fcdad0fdfc3f5271198fd12ce0bca19a82f40fe0",
+      "bytes": 48945
     },
     "dist/assets/audio/deep-impact-impact.mp3": {
-      "sha256": "9e789945c0820683e5dd0094bf575b116064e58b97022bdcd5fb4d85cc3c0aea",
-      "bytes": 81127
+      "sha256": "8919f72cab6754b85da95a590d66c4b7115bd7dc39b7367aceb5d207225876ca",
+      "bytes": 81128
     },
     "dist/assets/audio/deep-impact-surge.mp3": {
-      "sha256": "d542f3e4c50b35209fe160c9b8b89f452d604a981993321cd41294378fce1f10",
-      "bytes": 81127
+      "sha256": "38060dd8922a844684ee785df615d2ca386442c73f9fe6d897a3a0226d1837ab",
+      "bytes": 81128
     },
     "dist/assets/audio/evangelion-cross.mp3": {
-      "sha256": "20aaa8507755811c929e154d949cc20fedef7b8f5b952618f690ae7297a1ea07",
-      "bytes": 73185
+      "sha256": "d9b5b00a6c36d502a474fcf7802cbc95bb3b519fb1eb47938d27866e206fb9ed",
+      "bytes": 38078
     },
     "dist/assets/audio/evangelion-lance.mp3": {
-      "sha256": "25c6b4fea009f50fc617c251b236c1b150c0d9b6b2ca69493754826bdef33c88",
-      "bytes": 42674
+      "sha256": "4516f3cf4d27862c4d20a56716fb1311fc4ff003e850cd39669cca84be8775f1",
+      "bytes": 33062
     },
     "dist/assets/audio/evangelion-pulse.mp3": {
-      "sha256": "d694215ff36b43dff901ba105d0056a040412f7fc8e0d09d994fda997ff55314",
-      "bytes": 65244
+      "sha256": "be875820b7d9279bc10503c7e5d6d84cd18b5e1fa15823d41e2786f37cdf1dc0",
+      "bytes": 81128
     },
     "dist/assets/audio/evangelion-rise.mp3": {
-      "sha256": "c6971a5a37daf61bab3e92521506b9c8d5e0bba658d92c872c7bbca3a5c1318e",
-      "bytes": 81127
+      "sha256": "0e4d7d8ab1e10a4f92c9246bc95742ab82f8a527b7d864fec44e6be368f5483e",
+      "bytes": 81128
     },
     "dist/assets/audio/gravity-adrift.mp3": {
-      "sha256": "596613dcc1e83977b993feb626b2af89b0ce316a9d16cd0f1931e4a92a747924",
-      "bytes": 81127
+      "sha256": "b7eebf7478631d25a1347b13992afd751a27c69e58e958beefbeef827d23cc01",
+      "bytes": 97010
     },
     "dist/assets/audio/gravity-alert.mp3": {
-      "sha256": "8160627d0af3ede78dd86fee5954ea1e07d488ce494685e32c48e3695c2f3631",
-      "bytes": 42674
+      "sha256": "62364785f6600df6352d5bc5f1d4e2dd9a59b24c8fbe8e2331606c14aa61ce4a",
+      "bytes": 41004
     },
     "dist/assets/audio/gravity-impact.mp3": {
-      "sha256": "48a203bd161d29669fea9c55ab3cb4dc2ad157b896f4d9b27cb2a72c82297a5a",
-      "bytes": 41003
+      "sha256": "676c05b047abd38ebc0e33b9edb16267027256f40b079238d94efb1a7968ba2c",
+      "bytes": 39332
     },
     "dist/assets/audio/independence-day-blast.mp3": {
-      "sha256": "5ed155e4dfd6cef6c8b42c4515f00b414e8e74aef7f775270f55ba1192679b9f",
-      "bytes": 65244
+      "sha256": "23c112b0292b13cad900637ce3205fa63b4ee602dafcadfd46893a647aedf005",
+      "bytes": 74858
     },
     "dist/assets/audio/independence-day-charge.mp3": {
-      "sha256": "be36e5220ada99293876bd291ddfc3f903fc4237efddd265d1ad0b2670d0838b",
-      "bytes": 65244
+      "sha256": "eb4a662ac5dfcd079de0cb1782f26ed423434d73aca908e19b14787f2036e246",
+      "bytes": 65245
     },
     "dist/assets/audio/independence-day-collapse.mp3": {
-      "sha256": "7070f74027e6373246fb0c582cd0fd9d23f63b8206b80bf11a01b7749fb30f47",
-      "bytes": 48944
+      "sha256": "2e94072c6a7754a635f90340f7c0cba71d93e46778f6a3215e1a756ad14692ad",
+      "bytes": 81128
     },
     "dist/assets/audio/interstellar-horizon.mp3": {
-      "sha256": "8995349de112310f08c2ead0b89491c44b824f745e97d1e11e9dd785c2231bbd",
-      "bytes": 65244
+      "sha256": "a3fc2be376e3cff7c3e3b786b29432634cf9795df7b75f201967bab266c7e531",
+      "bytes": 65245
     },
     "dist/assets/audio/interstellar-orbit.mp3": {
-      "sha256": "0625afb856263fd2f4b4788619c75788ddd21d2cb3838b4b793f5f51a1688fe9",
-      "bytes": 81127
+      "sha256": "67566cc421d093bffdb9a57d8eaba5032f6cee35306c1326697999cf9600f7d6",
+      "bytes": 73186
     },
     "dist/assets/audio/intro.mp3": {
-      "sha256": "4ae62aa5bb14a677581e336004f86a80a44a9436e0741c1717a9541b1dafda41",
-      "bytes": 48944
+      "sha256": "26478eb80d6eb4ca63c389f8926fb666a975636fbe5070a01a53cb30cc288f89",
+      "bytes": 34734
     },
     "dist/assets/audio/knowing-engulf.mp3": {
-      "sha256": "66cd73e248f41f0f8b562fa432fbc255badc8792e099d98e2cc8f0a52220fcf2",
-      "bytes": 81127
+      "sha256": "26b58aff92924f92dc08755bfdbecd1ded3a0baf14f7fbb0eec29b629ca95728",
+      "bytes": 109967
     },
     "dist/assets/audio/knowing-eruption.mp3": {
-      "sha256": "96e82e8dac11d719ca5dd3ce308263ac666a63ffd2644c7905b1524703addcfc",
-      "bytes": 65244
+      "sha256": "89bbcf3a20b69f8376fc662234afc0e5186cce6d6daaeb471f19967d20e855dc",
+      "bytes": 97010
     },
     "dist/assets/audio/terminator-2-collapse.mp3": {
-      "sha256": "b471adc0027d85ba14d2ca3a0b27d94cad6e115265b5418ee8973378398b0569",
-      "bytes": 48944
+      "sha256": "2dea1bb69941d2db843ed0a4a77e64cfbb243ebf75573b5061b742123bd2a4a4",
+      "bytes": 65245
     },
     "dist/assets/audio/terminator-2-flash.mp3": {
-      "sha256": "01d8ff37c8c7ee6ee49f8dd6015d825e339a7128bf486faa2ffaa608ad818e6b",
-      "bytes": 48944
+      "sha256": "9bfbc50bdfb97136cd418933adfac17207077a2e9dfa010873b5ff141e552a9d",
+      "bytes": 65245
     },
     "dist/assets/audio/terminator-2-shockwave.mp3": {
-      "sha256": "331249af1f113e462e94d547c0ce26c2d525e90d607e62c0006ffcf4f7ebe294",
-      "bytes": 65244
+      "sha256": "7e47d3f9a4d4eeac43308a1849d9e91e750013bb014f02122f29e0bd2543b27e",
+      "bytes": 81128
     },
     "dist/assets/audio/twister-crash.mp3": {
-      "sha256": "9adced1e334148e4086e6779dbfd84ab5e75ed4ddf2bcdb62f5ad484eb941156",
-      "bytes": 41003
+      "sha256": "f5c96091e6548b9ae0cd83df5806cc9776b0203666290aa275a84ccb3674e4fb",
+      "bytes": 55632
     },
     "dist/assets/audio/twister-thunder.mp3": {
-      "sha256": "4a6d2e7b149037809a1b78be89a545e5f18030effd6104a1f4fa5f84276f8306",
-      "bytes": 56885
+      "sha256": "a84db3ef160416b22c8c4570ff850312c5447ca9bd1457fb3a92009e257a9304",
+      "bytes": 65245
     },
     "dist/assets/audio/twister-touchdown.mp3": {
-      "sha256": "bedc01967cb1126613763d62b6cb17a8e6c56ecdc0727d375911927e8c726b05",
-      "bytes": 65244
+      "sha256": "fc3fea249c97b731b8c96ca3d32dabf5510dc85596d8a375881de15eb0b2370e",
+      "bytes": 87397
     },
     "dist/assets/audio/wandering-earth-detonation.mp3": {
-      "sha256": "397d7036e4c816b39c34b97a4e9dce59d8d298c79c29258309bb7e33b89e6fdc",
-      "bytes": 97009
+      "sha256": "18a565ad00d4685810396646ee55d255f9ae8c7a9187975585c7fc65f7f25449",
+      "bytes": 74858
     },
     "dist/assets/audio/wandering-earth-escape.mp3": {
-      "sha256": "6e2ec43224165a85fb54325df23d8072aca41264d681bb2d8eaca6d2dfb1a1eb",
-      "bytes": 73185
+      "sha256": "d1274c45f9b9062d7703cc1b0b36908202460a26ebe57f471f2b1b71cbe22903",
+      "bytes": 73186
     },
     "dist/assets/audio/wandering-earth-ignition.mp3": {
-      "sha256": "a4dc0c1babaee2774901d2483eb99396d6e4ab1a4cac88e8b13503a9029319ca",
-      "bytes": 56885
+      "sha256": "fbed3c2f61618f46f95c0e4149f6f7a8f9647c4a82487bac6726fbf1afbd8c12",
+      "bytes": 92413
     },
     "dist/assets/audio/war-of-the-worlds-heatray.mp3": {
-      "sha256": "bd33d31b726648d256ae62d08098f25593bdb026e265b1d168a2b30013bdf07a",
-      "bytes": 33061
+      "sha256": "978edb29852ba305b9df8c4856306b0f24a140761bca3f51b9ea1ade51031d98",
+      "bytes": 36406
     },
     "dist/assets/audio/war-of-the-worlds-horn.mp3": {
-      "sha256": "1f80398cb233b13bb4bb19155bf4bfbd10371ddfe3f6ba64ce6a0590455056e4",
-      "bytes": 56885
+      "sha256": "52b60b5cab85488c0789683542737ed267d98f8274f6bf549b30eefbec1af9e1",
+      "bytes": 55632
     },
     "dist/assets/audio/war-of-the-worlds-lightning.mp3": {
-      "sha256": "7f3dac92d9e6c321a8ae27850d171925e03c882f4a71eba16f8045ec4025eada",
-      "bytes": 41003
+      "sha256": "6dcc3e4a08549f8f49e7fce07babb2fc8c41612067ba664c1701d4871c4ec53f",
+      "bytes": 29719
     },
     "dist/assets/particle-atlas.webp": {
       "sha256": "d40095065643950de08418ed14805e3eb4aab3a2e0800760343db4c825702e64",

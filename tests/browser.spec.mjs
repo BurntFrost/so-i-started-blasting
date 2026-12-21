@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { createHash } from 'node:crypto';
+import { audioFiles, sceneSoundtracks } from '../dist/audio.js';
 import { scenes } from '../dist/scenes.js';
 import { QUALITY, seekTimeline, settleFrames, MOTION_STATUS, waitForSceneMotion } from '../tools/capture-media.mjs';
 
@@ -282,6 +283,31 @@ test('local soundtrack obeys consent, playback, scrubbing, volume and scene chan
   await expect(page.locator('#sound-toggle')).toBeVisible();
   await expect(page.locator('#sound-volume')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('every scene decodes its soundtrack and plays an impact on the simulation clock', async ({ page }) => {
+  const errors = await observe(page);
+  const files = new Set();
+  page.on('response', response => {
+    const path = new URL(response.url()).pathname;
+    if (response.ok() && path.endsWith('.mp3')) files.add(path);
+  });
+  await load(page);
+  const player = page.locator('#player');
+  await page.locator('#sound-toggle').click();
+  for (const [index, { id }] of scenes.entries()) {
+    if (index) await select(page, index);
+    await expect(player).toHaveAttribute('data-audio-scene', id);
+    await expect(player).toHaveAttribute('data-audio-state', 'paused');
+    await expect(player).toHaveAttribute('data-audio-failures', '0');
+    await seek(page, sceneSoundtracks[id].cues[0].at - .01);
+    await page.locator('#play').click();
+    await expect(player).toHaveAttribute('data-audio-cues', /^[1-9]/);
+    await page.locator('#play').click();
+    await expect(player).toHaveAttribute('data-audio-sources', '0');
+  }
+  expect(files.size).toBe(Object.keys(audioFiles).length);
   expect(errors).toEqual([]);
 });
 

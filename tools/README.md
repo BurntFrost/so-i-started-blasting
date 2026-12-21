@@ -69,7 +69,7 @@ aarch64**, build `8309dc92a:20260903`. These describe the verified local toolcha
 the original asset build did not retain a complete toolchain lock. Rebuilding with
 these versions must be visually reviewed before replacing checked-in files.
 
-`asset-baseline.json` records SHA-256 and size for all 83 deployed graphics and audio files.
+`asset-baseline.json` records SHA-256 and size for all 84 deployed graphics and audio files.
 `npm run assets:verify` checks them without regenerating anything. It is an accurate
 baseline of current checked-in bytes, not a claim of byte-for-byte reconstruction
 from the original toolchain. When intentionally replacing an asset, verify its
@@ -137,22 +137,14 @@ all fifteen scenes; `docs/graphics-a0-tooling.md` covers the capture, probe and 
 
 ## Original sound and atmospheric textures
 
-The synthesis source is `author-audio.py`; run `python3 tools/author-audio.py` with the
-installed SoX and FFmpeg commands (about fifteen seconds). Pass scene function names (for
-example `twister gravity`) to render only those files. It composes fifteen 30-second beds, one
-per scene, against each scene's visual timeline, plus forty-four short transient cues
-(`<scene>-<event>.mp3`). Layers are SoX oscillators and seeded noise with filters, bends,
-tremolo and reverb, and FFmpeg `aevalsrc` expressions for organ clusters, ticking clocks,
-sirens, countdown beeps and impulse trains. Beds are peak-normalized to -12 dBFS and cues
-to -8 through -13 dBFS, then encoded with FFmpeg to 44.1 kHz stereo MP3 at 128 kbit/s.
-Exact encoded bytes can vary by tool version; review regenerated media before updating the
-asset checksums. The per-scene design is documented in `docs/film-audio.md`.
+The [current score and export guide](../docs/film-audio.md) covers all 60 audio assets.
+Use `creative-python tools/score-cinema.py` to stage them in `work/studio/sound/`.
+The historical `author-audio.py` writes the retired soundtrack directly into the app.
+Use the current generator for all new masters.
 
-The introduction uses the installed local Kokoro route:
+The storm texture can be rebuilt with these commands.
 
 ```sh
-hyperframes tts 'A front-row seat to the end of everything.' --voice bm_george --speed 0.9 --output work/media-audio/intro.wav --json
-ffmpeg -i work/media-audio/intro.wav -af 'highpass=f=85,lowpass=f=6500,loudnorm=I=-20:TP=-3:LRA=7,afade=t=in:d=0.03,afade=t=out:st=2.8:d=0.18' -ar 44100 -ac 2 -codec:a libmp3lame -b:a 128k -map_metadata -1 dist/assets/audio/intro.mp3
 resvg tools/storm-noise.svg work/storm-noise.png
 cwebp -lossless work/storm-noise.png -o dist/assets/storm-noise.webp
 ```
