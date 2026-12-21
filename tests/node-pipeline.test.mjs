@@ -78,6 +78,7 @@ for (const forceWebGL of [false, true]) test(`A5 kernels generate guarded six-ta
   const mask = new NodeMaterial(); mask.fragmentNode = shaftMaskNode(source, emitter);
   const code = build(renderer, mask).fragmentShader;
   assert.match(code, /1\.1/); assert.match(code, /0\.12/); assert.match(code, /0\.35/);
+  assert.doesNotMatch(code, /\.xyz\.[xyz]/, 'avoid nested swizzles rejected by the Metal shader compiler');
   mask.dispose(); source.value.dispose();
 });
 

@@ -610,3 +610,31 @@ for (const { id, asset, second, later } of sceneMotionCases) {
     expect(errors).toEqual([]);
   });
 }
+
+test('directed camera yields to orbit and reduced motion with the optional horizon unavailable', async ({ page }) => {
+  const errors = await observe(page);
+  await page.route(/first-light[^/]*\.webp$/, route => route.abort());
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await load(page);
+  const canvas = page.locator('#world');
+  await expect(canvas).toHaveAttribute('data-authored-assets', 'degraded');
+  await expect(canvas).toHaveAttribute('data-horizon-asset', 'failed');
+  await expect(canvas).toHaveAttribute('data-sky-asset', 'ready');
+  await expect(canvas).toHaveAttribute('data-weather-texture', 'ready');
+  const frame = async () => {
+    await seek(page, 16);
+    return canvas.screenshot();
+  };
+  const directed = await frame();
+  await seek(page, 27);
+  expect(digest(await frame())).toBe(digest(directed));
+  await canvas.focus(); await page.keyboard.press('ArrowRight'); await canvas.blur();
+  await seek(page, 25);
+  expect(await changedPixels(page, directed, await frame())).toBeGreaterThan(100);
+  await page.locator('#reset-camera').click();
+  expect(await changedPixels(page, directed, await frame())).toBeLessThanOrEqual(4);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await settleFrames(page);
+  expect(await changedPixels(page, directed, await frame())).toBeGreaterThan(100);
+  expect(errors).toEqual([]);
+});

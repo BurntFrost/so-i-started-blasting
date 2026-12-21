@@ -220,15 +220,23 @@ test('WebGL compiles all factory shaders and verifies depth fade, fallback and r
       const u = particleAtlasUniforms(canvas);
       if (canvas.dataset.particleAtlas === 'loading') await new Promise(resolve => canvas.addEventListener('atmosphere-ready', resolve, {once:true}));
       const ready = canvas.dataset.particleAtlas;
-      let compiled = 0;
+      const compiled = { custom: 0, standard: [] };
+      function compilePoints(points) {
+        const material = points.material;
+        if (material.uniforms?.particleAtlas) compiled.custom++;
+        else if (material.nodeParticle?.uniforms.particleAtlas) compiled.standard.push(material.nodeParticle.kind);
+        else throw new Error(`Missing particle atlas on ${points.name || points.uuid}`);
+        const isolated = new THREE.Scene();
+        isolated.add(new THREE.Points(points.geometry, material));
+        renderer.compile(isolated,camera);
+      }
       scene.traverse(object => {
-        if (!object.isPoints || !object.material.uniforms?.particleAtlas) return;
-        const isolated = new THREE.Scene(); isolated.add(new THREE.Points(object.geometry, object.material));
-        renderer.compile(isolated,camera); compiled++;
+        if (object.isPoints) compilePoints(object);
       });
       for (const kind of ['snow','foam','windows','debris']) {
         const points = new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,0,-10],3)),new THREE.PointsMaterial());
-        applyParticlePoints(points,canvas,kind); const isolated = new THREE.Scene(); isolated.add(points); renderer.compile(isolated,camera);
+        applyParticlePoints(points,canvas,kind);
+        compilePoints(points);
       }
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0],3));
@@ -256,7 +264,11 @@ test('WebGL compiles all factory shaders and verifies depth fade, fallback and r
       return {compiled,ready,hard,soft,blocked,sky,fallback,reversible:JSON.stringify(a)===JSON.stringify(b)};
     });
     console.log('Particle WebGL evidence:', result);
-    assert.deepEqual(errors, []); assert.ok(result.compiled >= 17); assert.equal(result.ready,'ready');
+    assert.deepEqual(errors, []);
+    // Nine terrestrial and six cosmic shaders, plus the live starfield and four standalone patches.
+    assert.equal(result.compiled.custom, 15);
+    assert.deepEqual(result.compiled.standard.sort(), ['debris','foam','snow','stars','windows']);
+    assert.equal(result.ready,'ready');
     assert.ok(result.hard > 0); assert.ok(result.soft > 0 && result.soft < result.hard / 2);
     assert.equal(result.blocked,0);assert.equal(result.sky,result.hard);assert.ok(result.fallback>0);assert.equal(result.reversible,true);
   } finally { await browser?.close(); await new Promise(resolve => server.close(resolve)); }

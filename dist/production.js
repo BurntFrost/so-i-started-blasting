@@ -43,6 +43,16 @@ export function createProduction(world) {
   sky.onBeforeRender=()=>{sky.position.copy(camera.position);sky.updateMatrixWorld();scene.fog.color.getRGB(skyMaterial.uniforms.air.value,renderer.getRenderTarget()?THREE.LinearSRGBColorSpace:renderer.outputColorSpace);};
 
   }
+  // The distant ranges stay fixed while the HDR light and the nearer weather drift.
+  let horizon;
+  function installHorizon(map) {
+    map.colorSpace=THREE.SRGBColorSpace;map.wrapS=THREE.RepeatWrapping;
+    const material=new THREE.MeshBasicMaterial({map,side:THREE.BackSide,fog:false,transparent:true,depthWrite:false});
+    horizon=new THREE.Mesh(new THREE.SphereGeometry(670,48,20),material);
+    horizon.name='First light over distant ranges';horizon.renderOrder=-9;horizon.frustumCulled=false;
+    horizon.onBeforeRender=()=>{horizon.position.copy(camera.position);horizon.updateMatrixWorld();};
+    markEffect(horizon);scene.add(horizon);
+  }
   const asphalt=new THREE.MeshStandardMaterial({color:'#77848a',roughness:.75,metalness:.15});
   ground.material=asphalt;
   let seed=7459;const random=()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
@@ -71,7 +81,10 @@ export function createProduction(world) {
   const backgroundBuildings=[];
   for(let x=-13;x<=13;x++)for(let z=-13;z<=5;z++){
     if(Math.abs(x)<5&&Math.abs(z)<5)continue;
-    const b=new THREE.Object3D();b.position.set(x*17+random()*5,-1,z*17+random()*5);b.scale.set(5+random()*6,8+random()*30,5+random()*6);b.updateMatrix();backgroundBuildings.push(b);
+    const b=new THREE.Object3D();b.position.set(x*17+random()*5,-1,z*17+random()*5);
+    const district=.72+.37*Math.sin(x*.63)*Math.cos(z*.7);
+    b.scale.set(5+random()*6,(8+random()*30)*district,5+random()*6);
+    b.updateMatrix();backgroundBuildings.push(b);
   }
   const trees=[];
   function installCity(asset) {
@@ -129,6 +142,21 @@ export function createProduction(world) {
     const mesh=new THREE.InstancedMesh(part.geometry,part.material,members.length);
     members.forEach((b,i)=>mesh.setMatrixAt(i,b.matrix));mesh.computeBoundingSphere();skyline.add(mesh);skylineTiers.push({mesh,tier:'balanced'});
   }
+  // Low roofs break up the rectangular edge of the downtown grid in wide shots.
+  const roofs=new THREE.MeshStandardMaterial({color:'#303b46',roughness:.88});
+  const outskirts=new THREE.InstancedMesh(buildings[0].geometry,roofs,43*41);
+  let count=0;
+  for(let z=-21;z<=19;z++)for(let x=-21;x<=21;x++){
+    if((Math.abs(x)<14 && z>=-13 && z<=5) || Math.abs(x)<2)continue;
+    const taper=1-smooth((Math.hypot(x,z)-15)/7);
+    const h=(4+Math.abs(Math.sin(x*47+z*39))*13)*taper;
+    if(h<2)continue;
+    dummy.position.set(x*17+5,-2,z*17+5);
+    dummy.rotation.set(0,0,0);dummy.scale.set(9+h*.3,h,10);
+    dummy.updateMatrix();outskirts.setMatrixAt(count++,dummy.matrix);
+  }
+  outskirts.count=count;outskirts.computeBoundingSphere();skyline.add(outskirts);
+
   tower.visible=false;
   templateParts[4].forEach(part=>{const mesh=new THREE.Mesh(part.geometry,part.material);mesh.scale.set(10,72,10);mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.tier='high';landmark.add(mesh);});
   const mediumLandmark=new THREE.Mesh(mediumParts[4].geometry,mediumParts[4].material);mediumLandmark.scale.set(10,72,10);mediumLandmark.userData.tier='balanced';landmark.add(mediumLandmark);
@@ -196,6 +224,22 @@ export function createProduction(world) {
       skyMaterial.uniforms.exposure.value=config.environment.skyExposure;
       skyMaterial.uniforms.storm.value=config.environment.skyStorm;
     }
+    if(horizon){
+      horizon.visible=!config.space;
+      // Keep the backdrop behind the far bank as the camera circles the bay.
+      horizon.scale.setScalar(id==='deep-impact' ? 1500/670 : 1);
+      horizon.rotation.y=frozenScene||id==='twister' ? 1.4 : id==='war-of-the-worlds' ? -.75 : 0;
+      horizon.material.color.set(config.environment.skyTint).multiplyScalar(1.45);
+      const strike=id==='independence-day'||id==='deep-impact', nuclear=id==='terminator-2';
+      if(strike||nuclear){
+        const age=t-(strike?13:4);
+        const flash=smooth(age/.26)*(1-smooth(age/3));
+        horizon.material.color.r+=flash*2.4;
+        horizon.material.color.g+=flash*.85;
+        horizon.material.color.b+=flash*.26;
+      }
+      horizon.material.opacity=frozenScene ? .82-smooth((t-10)/18)*.52 : .91;
+    }
     if(quality!==lastQuality){
       for(const batch of batches){batch.mesh.visible=batch.tier===quality;batch.mesh.castShadow=quality==='high';}
       for(const batch of skylineTiers)batch.mesh.visible=batch.tier===skylineQuality;
@@ -205,6 +249,7 @@ export function createProduction(world) {
       lastQuality=quality;
     }
     if(cityActive){
+      landmark.position.copy(tower.position);
       ground.material.color.set('#647077');if(frozenScene)ground.material.color.lerp(freezeColor,smooth((t-12)/15)*.45);ground.scale.set(1,1,1);ground.visible=id!=='2012';cityDetails.visible=id!=='deep-impact'&&id!=='2012';
       skyline.visible=quality!=='lite'&&id!=='deep-impact';
       if(kit){
@@ -215,12 +260,19 @@ export function createProduction(world) {
         }
       }
       const frozen=smooth((t-8)/20);
-      for(const mat of materials){mat.color.copy(mat.userData.baseColor);if(frozenScene)mat.color.lerp(freezeColor,frozen*.45);mat.emissiveIntensity=mat.userData.baseEmission*(frozenScene?1-frozen:1);mat.roughness=mat.userData.baseRoughness*(frozenScene?1-frozen*.75:1);}
+      const blackout=id==='independence-day'?smooth((t-13)/5):id==='terminator-2'?smooth((t-4)/2):0;
+      for(const mat of materials){mat.color.copy(mat.userData.baseColor);if(frozenScene)mat.color.lerp(freezeColor,frozen*.45);mat.emissiveIntensity=mat.userData.baseEmission*(frozenScene?1-frozen:1-blackout*.96);mat.roughness=mat.userData.baseRoughness*(frozenScene?1-frozen*.75:1);}
     }
     const collapse=id==='independence-day'?smooth((t-15)/10):id==='terminator-2'?smooth((t-13)/10):id==='2012'?smooth((t-11)/12)*.84:0;
     landmark.scale.y=1-collapse*.85;landmark.rotation.z=collapse*.18;
     if(authoredShip){authoredShip.visible=true;previousShipChildren.forEach(c=>{if(c!==core)c.visible=false;});}
-    blast.visible=false;fire.visible=t>13&&((id==='independence-day'&&t<28)||(id==='deep-impact'&&t<16.5));fire.position.copy(blast.position);const radius=1+smooth((t-13)/12)*(id==='independence-day'?48:30);fire.scale.set(radius,radius*.85,radius);fire.position.y+=radius*.22;
+    const age=Math.max(0,t-13);
+    blast.visible=false;
+    fire.visible=age>0&&((id==='independence-day'&&t<28)||(id==='deep-impact'&&t<16.5));
+    // Rapid ignition gives way to a slower rolling expansion above the rooftops.
+    const radius=1+(id==='independence-day'?23*(1-Math.exp(-age*1.7))+25*smooth(age/9):30*smooth(age/12));
+    fire.position.copy(blast.position);fire.position.y+=radius*.22;
+    fire.scale.set(radius,radius*.85,radius);
     fireUniforms.time.value=t;fireUniforms.fade.value=1-smooth((t-21)/7);fireUniforms.heat.value=1-smooth((t-17)/12)*.78;
     meteor.material.emissiveIntensity=1.4;tail.material.opacity=.15;
   }
@@ -248,13 +300,14 @@ export function createProduction(world) {
       console.info(`Optional asset ${stage}: ${result.reason?.message==='Optional asset loading timed out'?'timeout':'load failed'}`);
     }
     if(assetStatus[stage]==='failed'&&stage!=='sky-upgrade')world.onAssetError?.(stage);
-    const attribute={'city-model':'cityAsset','ship-model':'shipAsset','sky-hdr':'skyAsset'}[stage];
+    const attribute={'city-model':'cityAsset','ship-model':'shipAsset','sky-hdr':'skyAsset','horizon':'horizonAsset'}[stage];
     if(attribute)canvas.dataset[attribute]=assetStatus[stage];
     world.onAssetReady?.(stage);
   }
   const ready=Promise.all([
     loadAsset('city-model',()=>loader.loadAsync('/assets/city-kit.glb'),installCity),
     loadAsset('ship-model',()=>loader.loadAsync('/assets/mothership.glb'),installShip),
+    loadAsset('horizon',()=>textureLoader.loadAsync('/assets/first-light.webp'),installHorizon),
     loadAsset('sky-hdr',()=>new HDRLoader().loadAsync('/assets/dusk.hdr'),installSky),
     ...['/assets/concrete-albedo.webp','/assets/concrete-normal.webp','/assets/concrete-roughness.webp',
       '/assets/asphalt-albedo.webp','/assets/asphalt-normal.webp','/assets/asphalt-roughness.webp']

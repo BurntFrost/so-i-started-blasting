@@ -212,3 +212,30 @@ All remain real-time, orbitable 3D, loaded on demand with procedural fallbacks.
 Exact SHA-256 values and sizes are in `tools/asset-baseline.json`. Asset integrity
 and offline geometry inspection do not establish browser visual quality or
 frame-rate performance; rollout acceptance still requires browser review.
+
+## First light and camera movement
+
+Original procedural artwork and animation for this project. Unreal Engine 5.9.0
+generated three periodic ridge profiles and 3300 K and 11500 K light samples.
+Blender 5.3.1 projected fractal clouds onto the sky and baked the panorama.
+Two independent runs produced identical WebP output. The optional sky blends
+over the existing HDR background, which remains usable if the WebP fails.
+
+From the repository root with an empty PythonScriptPlugin-enabled Unreal
+project at `$SKY/Sky.uproject` and a scratch Unity 6000.6.3f1 project at
+`$CAMERA`, the authoring commands are
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer UnrealEditor-Cmd "$SKY/Sky.uproject" -run=pythonscript -script="$PWD/tools/author-horizon-unreal.py" -unattended -nullrhi -nosound -NoSplash -NoP4
+blender -b --factory-startup --python-exit-code 1 -P tools/author-horizon.py -- "$SKY/horizon.json" "$SKY/sky.png"
+cwebp -q 91 "$SKY/sky.png" -o dist/assets/first-light.webp
+mkdir -p "$CAMERA/Assets/Editor"
+cp tools/BakeCamera.cs "$CAMERA/Assets/Editor/"
+Unity -batchmode -nographics -projectPath "$CAMERA" -executeMethod BakeCamera.Export -quit
+cp "$CAMERA/../camera-curves.js" dist/
+```
+
+Unity samples three clamped animation curves at 65 positions. The player
+interpolates those samples using the absolute timeline and scene-specific
+framing in `dist/camera-motion.js`. The tracks stop on manual camera input
+and resume at the current time on Reset view. Reduced motion uses fixed framing.

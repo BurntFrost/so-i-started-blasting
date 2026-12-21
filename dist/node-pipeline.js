@@ -20,10 +20,10 @@ export const SHAFT_STEPS = Object.freeze([1 / 6, 1 / 36, 1 / 216]);
 
 export function shaftMaskNode(source, emitter) {
   return Fn(() => {
-    const p = uv(), c = source.sample(p).rgb;
+    const p = uv(), c = source.sample(p);
     const bright = c.r.max(c.g).max(c.b);
     const gate = float(1).sub(p.distance(emitter).smoothstep(.12, .35));
-    return vec4(c.mul(bright.sub(1.1).max(0).div(bright.max(.001))).mul(gate), 1);
+    return vec4(c.rgb.mul(bright.sub(1.1).max(0).div(bright.max(.001))).mul(gate), 1);
   })();
 }
 
@@ -50,6 +50,7 @@ function filmNode(source, u) {
     const color = vec3(source.sample(p.add(offset).clamp(0, 1)).r, base.g, source.sample(p.sub(offset).clamp(0, 1)).b).toVar();
     const luma = color.dot(vec3(.2126, .7152, .0722));
     color.assign(mix(vec3(luma), color, u.saturation).mul(u.tint));
+    color.assign(mix(color, color.smoothstep(0, 1), .21));
     color.mulAssign(float(1).sub(p.sub(.5).dot(p.sub(.5)).smoothstep(.12, .65).mul(.12)));
     // Match the existing bottom-left gl_FragCoord hash on either backend.
     const pixel = vec2(screenCoordinate.x, u.size.y.sub(screenCoordinate.y));

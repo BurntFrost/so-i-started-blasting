@@ -6,10 +6,10 @@ const daylight = {fog:'#5a6364',fogDensity:.0024,fogGrowth:0,sun:'#ffc596',sunIn
 const starlight = {...daylight,fogDensity:0,sun:'#e4ebff',sunIntensity:1.5,hemiIntensity:.12,environmentIntensity:.2,skyTint:'#ffffff'};
 export const sceneConfigs = {
   'independence-day': {
-    phaseTimes: [7.5,13],...city,renderer:'original',environment:{...daylight,rim:'#4aaca2'}},
-  'deep-impact': {...city,renderer:'terrestrial',camera:[148,76,204],target:[-5,33,-22],phaseTimes:[13,20],environment:{...daylight,skyTint:'#bba899',rim:'#77b8d9'}},
-  'day-after-tomorrow': {...city,renderer:'terrestrial',camera:[122,52,155],target:[-8,33,-15],environment:{...daylight,fog:"#526c83",fogDensity:0.0013,fogGrowth:0.0007,sun:"#d6e7f3",sunIntensity:2.1,hemi:"#7298b5",hemiIntensity:0.3,rim:"#abdafa",rimIntensity:2.8,environmentIntensity:0.55,skyTint:"#6c8fa9",skyExposure:0.25,skyStorm:0.9}},
-  'day-the-earth-stood-still': {world:'landscape',renderer:'terrestrial',camera:[84,47,142],target:[-4,35,-22],phaseTimes:[10,19],environment:{...daylight,fog:"#263d40",fogDensity:0.0012,fogGrowth:0.0003,sun:"#c9d4d9",sunIntensity:1.65,hemi:"#729398",hemiIntensity:0.36,rim:"#a8e4d8",rimIntensity:2.4,environmentIntensity:0.6,skyTint:"#617d83",skyExposure:0.22,skyStorm:0.84}},
+    phaseTimes: [7.5,13],...city,camera:[122,69,155],target:[-8,42,-15],renderer:'original',environment:{...daylight,fog:'#253c49',fogDensity:.0017,rim:'#4aaca2',skyTint:'#92d6df',environmentIntensity:.44}},
+  'deep-impact': {...city,renderer:'terrestrial',camera:[148,76,204],target:[-5,33,-22],phaseTimes:[13,20],environment:{...daylight,fog:'#3e5668',fogDensity:.0019,skyTint:'#ffc098',rim:'#77b8d9'}},
+  'day-after-tomorrow': {...city,renderer:'terrestrial',camera:[122,55,155],target:[-8,33,-15],environment:{...daylight,fog:"#526c83",fogDensity:0.0013,fogGrowth:0.0007,sun:"#d6e7f3",sunIntensity:2.1,hemi:"#7298b5",hemiIntensity:0.3,rim:"#abdafa",rimIntensity:2.8,environmentIntensity:0.55,skyTint:"#6c8fa9",skyExposure:0.25,skyStorm:0.9}},
+  'day-the-earth-stood-still': {world:'landscape',renderer:'terrestrial',camera:[84,50,142],target:[-4,35,-22],phaseTimes:[10,19],environment:{...daylight,fog:"#263d40",fogDensity:0.0012,fogGrowth:0.0003,sun:"#c9d4d9",sunIntensity:1.65,hemi:"#729398",hemiIntensity:0.36,rim:"#a8e4d8",rimIntensity:2.4,environmentIntensity:0.6,skyTint:"#617d83",skyExposure:0.22,skyStorm:0.84}},
   'terminator-2': {...city,renderer:'terrestrial',camera:[138,74,176],target:[-8,48,-15],phaseTimes:[4,13],environment:{...daylight,fog:"#454b55",fogDensity:0.0016,fogGrowth:0.0005,sun:"#efd4b2",sunIntensity:1.9,hemi:"#91a5bd",hemiIntensity:0.3,rim:"#a8c9ed",rimIntensity:2.2,environmentIntensity:0.5,skyTint:"#a2acb5",skyExposure:0.34,skyStorm:0.82}},
   '2012': {...city,renderer:'terrestrial',camera:[132,88,166],target:[0,15,-8],phaseTimes:[3,21],environment:{...daylight,fog:'#46515d',fogDensity:.0018,sun:'#f4d8b8',sunIntensity:2.2,rim:'#a4c4e1',rimIntensity:2.5,skyTint:'#9aabb9',skyExposure:.32,skyStorm:.86}},
   'war-of-the-worlds': {...city,renderer:'terrestrial',camera:[132,64,180],target:[0,37,-12],phaseTimes:[8,20.5],environment:{...daylight,fog:'#263545',fogDensity:.0015,sun:'#c8d9ea',sunIntensity:2.1,rim:'#acd7f4',rimIntensity:3,hemi:'#718caa',hemiIntensity:.4,skyTint:'#7c92b0',skyExposure:.2,skyStorm:.94}},
@@ -20,13 +20,13 @@ export const sceneConfigs = {
   'dantes-peak': {world:'landscape',renderer:'terrestrial',camera:[165,180,390],target:[-25,100,-160],cameraMaxDistance:650,phaseTimes:[6,13.5],environment:{...daylight,fog:"#64717b",fogDensity:0.0004,fogGrowth:0.0002,sun:"#ffe1bd",sunIntensity:2.2,hemi:"#9eafc1",hemiIntensity:0.4,rim:"#c1d4e6",rimIntensity:2.7,environmentIntensity:0.5,skyTint:"#7f95a8",skyExposure:0.3,skyStorm:0.78}},
   'gravity': {...space,renderer:'cosmic',camera:[82,88,144],target:[-12,40,0],phaseTimes:[8,22],environment:{...starlight,sun:"#e8efff",sunIntensity:2.25,hemi:"#769abb",hemiIntensity:0.24,rim:"#80b9e8",rimIntensity:2.7,environmentIntensity:0.34}},
   'wandering-earth': {...space,renderer:'cosmic',camera:[112,70,170],target:[-4,46,-20],phaseTimes:[8,22],environment:{...starlight,sun:"#d4e4ff",sunIntensity:1.6,hemi:"#6f91bc",hemiIntensity:0.16,rim:"#91c9f2",rimIntensity:2.2,environmentIntensity:0.22}},
-  'evangelion': {...city,renderer:'terrestrial',camera:[145,130,330],target:[0,100,-75],cameraMaxDistance:550,phaseTimes:[10,19],environment:{...daylight,fog:"#332735",fogDensity:0.0011,fogGrowth:0.0003,sun:"#f1b2a0",sunIntensity:1.65,hemi:"#8d9fcb",hemiIntensity:0.46,rim:"#b7d4ff",rimIntensity:2.65,environmentIntensity:0.42,skyTint:"#b77579",skyExposure:0.27,skyStorm:0.74}},
+  'evangelion': {...city,renderer:'terrestrial',camera:[145,138,330],target:[0,100,-75],cameraMaxDistance:550,phaseTimes:[10,19],environment:{...daylight,fog:"#332735",fogDensity:0.0011,fogGrowth:0.0003,sun:"#f1b2a0",sunIntensity:1.65,hemi:"#8d9fcb",hemiIntensity:0.46,rim:"#b7d4ff",rimIntensity:2.65,environmentIntensity:0.42,skyTint:"#b77579",skyExposure:0.27,skyStorm:0.74}},
 };
 
 // Explicit scene entries keep the look independent of renderer and catalogue order.
 const grades = {
-  'independence-day': {...defaultGrade},
-  'deep-impact': {...defaultGrade},
+  'independence-day': {...defaultGrade,exposure:1.45,bloomStrength:.24,bloomRadius:.38,saturation:1.06},
+  'deep-impact': {...defaultGrade,bloomStrength:.25,bloomRadius:.42,saturation:1.04},
   'day-after-tomorrow': {...defaultGrade,exposure:1.55,bloomStrength:0.18,bloomRadius:0.35,tint:[0.95,1,1.04],saturation:0.84},
   'day-the-earth-stood-still': {...defaultGrade,exposure:1.45,bloomStrength:0.23,bloomRadius:0.4,bloomThreshold:1.2,tint:[0.97,1,1.02],saturation:0.86},
   'terminator-2': {...defaultGrade,exposure:1.5,bloomStrength:0.34,bloomRadius:0.42,bloomThreshold:1.2,tint:[1,0.99,0.98],saturation:0.87},

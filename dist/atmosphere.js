@@ -108,8 +108,10 @@ export function createAtmosphere({ scene, camera, canvas }) {
       clock.value = t; celestial.visible = space; cloudDome.visible = !space && !storm && !ashfall && !instrumentality && config.id !== 'day-the-earth-stood-still' && config.id !== 'twister' && config.id !== '2012' && config.id !== 'war-of-the-worlds';
       mist.visible = !space && quality !== 'lite'; mist.count = quality === 'high' || quality === 'ultra' ? 12 : 6;
       if (space) requestNebula(); else requestWeather();
-      celestialMaterial.uniforms.strength.value = config.id === 'interstellar' ? .22 : .35;
-      celestial.rotation.y = .7;
+      celestialMaterial.uniforms.strength.value = config.id === 'interstellar' ? .72 : 1.5;
+      celestial.rotation.y = config.id === 'gravity' ? 1.7 : config.id === 'armageddon' ? -.85 : .7;
+      celestial.rotation.x = -.78;
+      celestial.rotation.z = config.id === 'wandering-earth' ? -.32 : .16;
       // The supercell ceiling is dense from the start; the ash ceiling thickens as the column spreads;
       // the superstorm ceiling races overhead and whitens as the blizzard closes in; the Third Impact
       // ceiling is a dusk-red haze that thickens as the giant rises and warms to dawn after the pulse.

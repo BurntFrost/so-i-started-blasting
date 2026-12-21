@@ -141,15 +141,17 @@ export function createCosmic({ scene, canvas, camera, assetSignal }) {
   // A shared background starfield remains hidden for every terrestrial scene.
   const starsGeometry = new THREE.BufferGeometry();
   const starPositions = [], starColors = [];
-  for (let i = 0; i < 3200; i++) {
+  for (let i = 0; i < 5100; i++) {
     const azimuth = random() * TAU, latitude = Math.acos(random() * 2 - 1), radius = 310 + random() * 300;
     starPositions.push(Math.sin(latitude) * Math.cos(azimuth) * radius, 45 + Math.cos(latitude) * radius, Math.sin(latitude) * Math.sin(azimuth) * radius);
     const c = new THREE.Color().setHSL(.55 + random() * .14, .13 + random() * .4, .58 + random() * .42);
+    if (i % 13 === 0) c.set('#ffca8e');
+    c.multiplyScalar(i % 19 === 0 ? 4 : .45 + (i % 7) * .14);
     starColors.push(c.r, c.g, c.b);
   }
   starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starPositions, 3));
   starsGeometry.setAttribute('color', new THREE.Float32BufferAttribute(starColors, 3));
-  const stars = new THREE.Points(starsGeometry, new THREE.PointsMaterial({ vertexColors: true, size: 1.15, transparent: true, opacity: .86, sizeAttenuation: true, depthWrite: false, fog: false }));
+  const stars = new THREE.Points(starsGeometry, new THREE.PointsMaterial({ vertexColors: true, size: 1.65, transparent: true, opacity: .86, sizeAttenuation: true, depthWrite: false, fog: false }));
   applyParticlePoints(stars, canvas, 'stars');
   stars.visible = false; markEffect(stars); scene.add(stars);
 
@@ -536,7 +538,8 @@ export function createCosmic({ scene, canvas, camera, assetSignal }) {
     fragmentShader: `uniform float time;varying vec3 point;${noise}void main(){float n=fbm(point*.9+time*.09);gl_FragColor=vec4(vec3(2.5,1.05,.35)*(.55+n),.48);${output}}`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
   })); rearArc.position.z = -2; rearArc.scale.y = 1.12; lens.add(rearArc); rearArc.userData.fineDetail = true;
-  particles(blackHoleScene, 7300, 'accretion', '#ffe5ba');
+  const infall = particles(blackHoleScene, 7300, 'accretion', '#f8b67d');
+  infall.material.uniforms.tint.value.multiplyScalar(.38);
   const craft = new THREE.Group(); craft.name = 'Survey craft'; blackHoleScene.add(craft);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(4.1, .34, 6, 36), metal); craft.add(rim);
   for (let i = 0; i < 12; i++) {

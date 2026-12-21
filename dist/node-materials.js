@@ -1,12 +1,12 @@
 import {
-  NodeMaterial, InstancedBufferGeometry, InstancedBufferAttribute, PlaneGeometry,
+  NodeMaterial, MeshStandardNodeMaterial, InstancedBufferGeometry, InstancedBufferAttribute, PlaneGeometry,
   DataTexture, Matrix3, Matrix4, RGBAFormat, UnsignedByteType
 } from 'three/webgpu';
 import {
   Fn, If, builtin, float, vec2, vec3, vec4, attribute, property, varyingProperty,
   reference, uniform, texture, textureSize, renderGroup, modelWorldMatrix, modelViewMatrix,
   cameraProjectionMatrix, cameraViewMatrix, cameraPosition, frontFacing,
-  screenCoordinate, screenSize, screenUV, viewportSize, uv, instancedBufferAttribute
+  screenCoordinate, screenSize, screenUV, viewport, viewportSize, uv, instancedBufferAttribute, interleavedGradientNoise
 } from 'three/tsl';
 import { nodePrograms, shaderProgramKey } from './node-fields.js';
 import { createSurfaceMaterial } from './node-surfaces.js';
@@ -127,7 +127,7 @@ function standardPoints(source,renderer,depthContext) {
   const dpr=uniform(renderer.getPixelRatio()).onRenderUpdate(()=>renderer.getPixelRatio());
   material.vertexNode=Fn(()=>{
     const view=modelViewMatrix.mul(vec4(point,1)), clip=cameraProjectionMatrix.mul(view).toVar();
-    const pixels=source.sizeAttenuation?size.mul(viewportSize.y).mul(.5).div(view.z.negate()):size.mul(dpr);
+    const pixels=source.sizeAttenuation?size.mul(viewport.w).mul(.5).div(view.z.negate()):size.mul(dpr);
     clip.xy.addAssign(attribute('position','vec3').xy.mul(pixels).div(viewportSize).mul(2).mul(clip.w));
     return clip;
   })();
@@ -168,6 +168,9 @@ function standardPoints(source,renderer,depthContext) {
  * original objects, geometries and material holders between frames and scrubs. */
 export function createNodeMaterialAdapter(renderer,depthContext) {
   const cache=new WeakMap(), allocated=new Set();
+  // r186's alpha hash emits nested swizzles (.xy.x) rejected by some Tint
+  // builds. Use the same stable subpixel coverage in the color and depth passes.
+  const dither=m=>renderer.backend.isWebGPUBackend && m.isMeshStandardMaterial && m.alphaHash;
   function stateFor(object,source,points) {
     let states=cache.get(object);
     if(!states){states=new Map();cache.set(object,states);}
@@ -175,7 +178,9 @@ export function createNodeMaterialAdapter(renderer,depthContext) {
     if(!state || state.descriptor!==source.nodeSurface) {
       const material=source.isShaderMaterial?rawMaterial(source,object,renderer,points):
         source.nodeSurface?linkedMaterial(source,createSurfaceMaterial(source)):
-        points?standardPoints(source,renderer,depthContext):source;
+        points?standardPoints(source,renderer,depthContext):
+        dither(source)?linkedMaterial(source,new MeshStandardNodeMaterial()):source;
+      if(dither(source))material.alphaTestNode=interleavedGradientNoise(screenCoordinate);
       state={material,descriptor:source.nodeSurface,version:source.version};
       if(material!==source)allocated.add(material);
       states.set(source,state);
@@ -191,7 +196,7 @@ export function createNodeMaterialAdapter(renderer,depthContext) {
           if(!object.material)return;
           const source=object.material, points=object.isPoints===true;
           const originals=[].concat(source);
-          if(!points&&!originals.some(m=>m.isShaderMaterial||m.nodeSurface))return;
+          if(!points&&!originals.some(m=>m.isShaderMaterial||m.nodeSurface||dither(m)))return;
           const states=originals.map(m=>stateFor(object,m,points));
           restore.push({object,source,geometry:object.geometry,points});
           object.material=Array.isArray(source)?states.map(s=>s.material):states[0].material;

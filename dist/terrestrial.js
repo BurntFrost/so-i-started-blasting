@@ -500,10 +500,32 @@ export function createTerrestrial({ scene, canvas, camera, buildings = [], lands
     if (active) light.position.copy(active.userData.tip);
     return { flash, active: activeIndex };
   }
+  function createValley() {
+    // Continue the shared valley beyond its square edge without mutating the landscape.
+    const axis = [-950, -750, -550, -400, -320, -280, ...Array.from({ length: 51 }, (_, i) => -250 + i * 10), 280, 320, 400, 550, 750, 950];
+    const valleyPositions = [], valleyUVs = [], valleyIndices = [];
+    for (const y of axis) for (const x of axis) {
+      valleyPositions.push(x, y, terrainHeight(x, -y) + .5);
+      valleyUVs.push(x / 500 + .5, y / 500 + .5);
+    }
+    for (let y = 0; y < axis.length - 1; y++) for (let x = 0; x < axis.length - 1; x++) {
+      if (axis[x] >= -250 && axis[x + 1] <= 250 && axis[y] >= -250 && axis[y + 1] <= 250) continue;
+      const a = y * axis.length + x, b = a + 1, c = a + axis.length, d = c + 1;
+      valleyIndices.push(a, b, d, a, d, c);
+    }
+    const valleyGeometry = new THREE.BufferGeometry();
+    valleyGeometry.setAttribute('position', new THREE.Float32BufferAttribute(valleyPositions, 3));
+    valleyGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(valleyUVs, 2));
+    valleyGeometry.setIndex(valleyIndices); valleyGeometry.computeVertexNormals();
+    const valley = new THREE.Mesh(valleyGeometry, landscape?.children[0]?.material || mat('#35482b', { roughness: 1 }));
+    valley.name = 'Valley continuation'; valley.rotation.x = -Math.PI / 2; valley.position.y = -.5; valley.receiveShadow = true; return valley;
+  }
+
   function createTornado() {
     seed = 19961996;
   // TWISTER: a rotating wall cloud lowers an F5 funnel that crosses a farmstead.
   const outbreak = group('Twister — F5 outbreak');
+  outbreak.add(createValley());
   const base = t => [-95 + t * 4, -95 + t * 2.2];
   // One continuous silhouette at every tier. Broad, travelling lobes avoid the
   // horizontal march bands of the former volume and keep the farm visible below.
@@ -767,24 +789,7 @@ export function createTerrestrial({ scene, canvas, camera, buildings = [], lands
     };
     mountainMaterial.customProgramCacheKey = () => 'terrestrial-ashfall-v1';
     recordSurface(mountainMaterial,{kind:'mountain',uniforms:{ashFall:ash}});
-    // Continue the shared valley beyond its square edge without mutating the landscape.
-    const axis = [-950, -750, -550, -400, -320, -280, ...Array.from({ length: 51 }, (_, i) => -250 + i * 10), 280, 320, 400, 550, 750, 950];
-    const valleyPositions = [], valleyUVs = [], valleyIndices = [];
-    for (const y of axis) for (const x of axis) {
-      valleyPositions.push(x, y, terrainHeight(x, -y) + .5);
-      valleyUVs.push(x / 500 + .5, y / 500 + .5);
-    }
-    for (let y = 0; y < axis.length - 1; y++) for (let x = 0; x < axis.length - 1; x++) {
-      if (axis[x] >= -250 && axis[x + 1] <= 250 && axis[y] >= -250 && axis[y + 1] <= 250) continue;
-      const a = y * axis.length + x, b = a + 1, c = a + axis.length, d = c + 1;
-      valleyIndices.push(a, b, d, a, d, c);
-    }
-    const valleyGeometry = new THREE.BufferGeometry();
-    valleyGeometry.setAttribute('position', new THREE.Float32BufferAttribute(valleyPositions, 3));
-    valleyGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(valleyUVs, 2));
-    valleyGeometry.setIndex(valleyIndices); valleyGeometry.computeVertexNormals();
-    const valley = new THREE.Mesh(valleyGeometry, landscape?.children[0]?.material || mat('#35482b', { roughness: 1 }));
-    valley.name = 'Dante valley continuation'; valley.rotation.x = -Math.PI / 2; valley.position.y = -.5; valley.receiveShadow = true; eruption.add(valley);
+    eruption.add(createValley());
     function peak(radius, height, x, z, name, stretch = 1, rim = 19) {
       const geometry = new THREE.CylinderGeometry(1, 1, 1, 72 * fine, 28, true);
       const p = geometry.attributes.position, colors = [];
@@ -1046,6 +1051,7 @@ export function createTerrestrial({ scene, canvas, camera, buildings = [], lands
   function createVisitation() {
     seed = 20082008;
     const visitation = group('The Day the Earth Stood Still — visitation');
+    visitation.add(createValley());
     const landing = new THREE.Vector3(-25, 31, -42), stand = new THREE.Vector3(24, 0, 18);
   const sphereClock = { value: 0 };
   const luminous = glowValue => createShaderMaterial({

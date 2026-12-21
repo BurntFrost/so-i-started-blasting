@@ -1,3 +1,4 @@
+import { frameShot } from './camera-motion.js';
 import { createInvasionMotion, invasionCollapse } from './invasion-motion.js';
 import * as THREE from 'three/webgpu';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -69,12 +70,13 @@ ship.position.set(-8,83,-20);effects.add(ship);
 const core=new THREE.Mesh(new THREE.SphereGeometry(3,24,16),new THREE.MeshBasicMaterial({color:'#abffda'}));core.position.y=-5;ship.add(core);
 const beam=new THREE.Mesh(new THREE.CylinderGeometry(.9,2,85,24,1,true),new THREE.MeshBasicMaterial({color:'#a5ffce',transparent:true,opacity:.7,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));beam.position.set(-8,40,-20);effects.add(beam);
 const blast=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),new THREE.MeshBasicMaterial({color:'#fff0b4',transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));blast.position.set(-8,3,-20);effects.add(blast);
-const shockwave=new THREE.Mesh(new THREE.TorusGeometry(1,.045,8,128),new THREE.MeshBasicMaterial({color:'#ffd19a',transparent:true,opacity:1}));shockwave.rotation.x=Math.PI/2;shockwave.position.set(-8,1,-20);effects.add(shockwave);
+const shockwave=new THREE.Mesh(new THREE.TorusGeometry(1,.045,8,128),new THREE.MeshBasicMaterial({color:'#ffd19a',transparent:true,depthWrite:false,opacity:1}));shockwave.rotation.x=Math.PI/2;shockwave.position.set(-8,1,-20);effects.add(shockwave);
 const glow=new THREE.PointLight('#b4ffca',0,220,1.3);glow.position.set(-8,30,-20);effects.add(glow);
 // One time value drives every effect, making reverse scrubbing deterministic.
-const ocean=new THREE.Mesh(new THREE.PlaneGeometry(650,650,80,80),mat('#264451',{metalness:.6,roughness:.28,transparent:true,opacity:.95}));ocean.rotation.x=-Math.PI/2;ocean.position.y=-1.08;effects.add(ocean);
+// Extend the coast into the fog without exposing square corners during the camera sweep.
+const ocean=new THREE.Mesh(new THREE.CircleGeometry(1200,128),mat('#264451',{metalness:.6,roughness:.28}));ocean.rotation.x=-Math.PI/2;ocean.position.y=-1.08;effects.add(ocean);
 const wave=new THREE.Mesh(new THREE.PlaneGeometry(220,75,90,35),mat('#447783',{metalness:.3,roughness:.3,side:THREE.DoubleSide,transparent:true,opacity:.92}));effects.add(wave);
-// Water is a physical surface: it stays in the opaque depth so occlusion and volume marches stop at it; the AO clip box keeps the 650-unit plane cheap.
+// Water is a physical surface: it stays in the opaque depth so occlusion and volume marches stop at it; the AO clip box bounds the cost.
 for(const surface of [ocean,wave])surface.userData.opaqueDepth=true;
 const foam=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({color:'#d8f6f5',size:1.3,transparent:true,opacity:.8}));const foamPositions=new Float32Array(650*3);foam.geometry.setAttribute('position',new THREE.BufferAttribute(foamPositions,3));effects.add(foam);
 const meteor=new THREE.Mesh(new THREE.IcosahedronGeometry(5,2),mat('#492e20',{emissive:'#ff5b12',emissiveIntensity:2}));effects.add(meteor);
@@ -106,9 +108,22 @@ canvas.addEventListener('explosion-ready',()=>{updateWorld();});
 canvas.addEventListener('impact-wave-ready',()=>{updateWorld();});
 canvas.addEventListener('animation-ready',()=>{updateWorld();});
 canvas.addEventListener('at-field-ready',()=>{updateWorld();});
-function resetCamera(){
- const s=scenes[selected];camera.position.set(...s.camera);controls.target.set(...s.target);controls.maxDistance=s.cameraMaxDistance||300;controls.update();needsRender=true;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let manualCamera=false;
+controls.addEventListener('start',()=>{manualCamera=true;});
+function updateCamera(s){
+ if(manualCamera)return;
+ if(reducedMotion.matches)camera.position.fromArray(s.camera);
+ else frameShot(camera.position,s,time,canvas.clientWidth<600);
 }
+function resetCamera(){
+ const s=scenes[selected];manualCamera=false;
+ // Flush any residual orbit inertia before restoring the authored shot.
+ controls.enableDamping=false;controls.update();controls.enableDamping=true;
+ controls.target.fromArray(s.target);controls.maxDistance=s.cameraMaxDistance||300;
+ updateCamera(s);controls.update();needsRender=true;
+}
+reducedMotion.addEventListener('change',()=>{if(!manualCamera)resetCamera();});
 function syncUI(){
  syncAudio();
  const s=scenes[selected];$('time').textContent='00:'+Math.floor(time).toString().padStart(2,'0');$('progress').value=time;
@@ -176,13 +191,14 @@ function updateWorld(){
  if(failed)return;
  needsRender=true;const t=time,s=scenes[selected],id=s.id,hit=ease((t-13)/10);
  const invasion=id==='independence-day',impact=id==='deep-impact',storm=id==='day-after-tomorrow',nuclear=id==='terminator-2',fault=id==='2012',tripods=id==='war-of-the-worlds';
+ updateCamera(s);
  city.visible=s.world==='city';landscape.visible=s.world==='landscape';ship.visible=invasion;
  beam.visible=invasion&&t>9&&t<20;core.scale.setScalar(1+ease(t/13)*1.3);ship.position.y=83+(1-ease(t/10))*9;ship.rotation.y=t*.018;
  beam.material.opacity=clamp((t-9)/3)*clamp((20-t)/3)*.8;beam.scale.x=beam.scale.z=.3+ease((t-9)/4)*2;
  glow.color.set(invasion?'#a7ffd1':'#ff9245');glow.intensity=invasion||impact?Math.sin(clamp((t-10)/13)*Math.PI)*180:0;
  blast.visible=(invasion||impact)&&t>13&&t<26;blast.position.set(invasion?-8:-50,invasion?3:0,invasion?-20:-100);
  const size=.1+hit*(invasion?60:48);blast.scale.set(size,size*.7,size);blast.material.opacity=(1-ease((t-17)/9))*.7;blast.material.color.set(invasion?'#ffdb99':'#fff2d4');
- shockwave.visible=(invasion||impact)&&t>13;shockwave.position.copy(blast.position);shockwave.position.y=2;shockwave.scale.setScalar(1+hit*145);shockwave.material.opacity=1-hit;
+ shockwave.visible=(invasion||impact&&hit<1)&&t>13;shockwave.position.copy(blast.position);shockwave.position.y=2;shockwave.scale.setScalar(1+hit*145);shockwave.material.opacity=1-hit;
  ocean.visible=impact;wave.visible=impact&&t>14;foam.visible=wave.visible;meteor.visible=impact&&t<13;tail.visible=meteor.visible;
  if(impact){
   meteor.position.set(85-t*135/13,144-t*145/13,-145+t*45/13);meteor.rotation.set(t*.3,t*.2,0);tail.position.copy(meteor.position).add(new THREE.Vector3(21,21,-6));
@@ -207,10 +223,19 @@ function updateWorld(){
     const second=(1-ease((Math.abs(u.z+6)-4)/11))*(1-ease((Math.abs(u.x+38)-16)/12))*ease((t-23.5)/2.4);
     collapse=Math.max(first,second)*.92;
    }
-   b.scale.y=u.h*(1-collapse*.87);b.rotation.z=u.tilt*collapse;b.position.set(u.x,-1,u.z);
+   b.scale.y=u.h*(1-collapse*.87);b.rotation.set(0,0,u.tilt*collapse);b.position.set(u.x,-1,u.z);
+   if(invasion||nuclear){
+    // The pressure front tips each tower away from the source before its floors give way.
+    const dx=u.x+(invasion?8:18),dz=u.z+(invasion?20:27),distance=Math.max(1,Math.hypot(dx,dz));
+    const lean=collapse*(1.1+u.tilt*.6),slide=collapse*(3+u.w);
+    b.rotation.set(lean*dz/distance,collapse*u.tilt,-lean*dx/distance);
+    b.scale.y=u.h*(1-collapse*collapse*(.78+u.tilt*.16));
+    b.position.x+=slide*dx/distance;b.position.z+=slide*dz/distance;
+   }
    if(fault){b.position.x+=Math.sign(u.x-faultCenter)*collapse*10;b.position.y-=collapse*(4+Math.abs(u.tilt)*10);}
    b.material.color.copy(originalColors[i]);if(storm)b.material.color.lerp(freeze,hit);
   });
+  tower.position.set(invasion?-42:5,0,invasion?19:3);
   tower.scale.y=invasion?1-hit*.85:1;tower.rotation.z=invasion?hit*.25:0;
   ground.material.color.set(storm?'#6e8494':'#141b1d');
  }
@@ -248,7 +273,7 @@ canvas.addEventListener('keydown',event=>{
  if(failed)return;
  if(event.key===' '){event.preventDefault();$('play').click();}
  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){
-  event.preventDefault();const offset=camera.position.clone().sub(controls.target),spherical=new THREE.Spherical().setFromVector3(offset);
+  event.preventDefault();manualCamera=true;const offset=camera.position.clone().sub(controls.target),spherical=new THREE.Spherical().setFromVector3(offset);
   if(event.key==='ArrowLeft')spherical.theta-=.1;if(event.key==='ArrowRight')spherical.theta+=.1;
   if(event.key==='ArrowUp')spherical.phi=Math.max(.15,spherical.phi-.1);if(event.key==='ArrowDown')spherical.phi=Math.min(Math.PI*.48,spherical.phi+.1);
   camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spherical));controls.update();

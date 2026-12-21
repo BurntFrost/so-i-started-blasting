@@ -20,6 +20,7 @@ export const filmShader = {
   void main(){vec2 offset=(vUv-.5)*aberration;vec4 source=texture2D(tDiffuse,vUv);
     vec3 color=vec3(texture2D(tDiffuse,clamp(vUv+offset,0.,1.)).r,source.g,texture2D(tDiffuse,clamp(vUv-offset,0.,1.)).b);
     float luma=dot(color,vec3(.2126,.7152,.0722));color=mix(vec3(luma),color,saturation)*tint;
+    color=mix(color,smoothstep(0.,1.,color),.21);
     vec2 position=vUv-.5;color*=1.-smoothstep(.12,.65,dot(position,position))*.12;
     color+=(hash(gl_FragCoord.xy+frame*vec2(17.13,91.7))-.5)*grain;
     gl_FragColor=vec4(clamp(color,0.,1.),source.a);
@@ -177,7 +178,8 @@ export function createCinema(world) {
     const points=new THREE.Points(geometry,mat);points.frustumCulled=false;scene.add(points);return points;
   }
   const sparks=particles(8500,0,1.5,'#ffad44');sparks.material.uniforms.tint.value.multiplyScalar(2);
-  const smoke=particles(340,1,65,'#4b4948');
+  const firelight=new THREE.Color('#ff8539');
+  const smoke=particles(82,1,22,'#4b4948');
   const spray=particles(4800,2,1.5,'#d7f4ff');
   snow.material.size=.75;
   applyParticlePoints(snow,canvas,'snow');applyParticlePoints(foam,canvas,'foam');
@@ -322,7 +324,12 @@ export function createCinema(world) {
     const travel=clamp((t-14)/16),smoothTravel=travel*travel*(3-2*travel);
     // Deep Impact owns crest-following spindrift; the legacy level spray would detach from its folded lip.
     spray.visible=false;spray.material.uniforms.time.value=t;spray.material.uniforms.origin.value.set(0,Math.sin(Math.PI*.53)*(22+smoothTravel*60),wave.position.z+17);
-    impactLight.intensity=impact?Math.sin(clamp(age/12)*Math.PI)*1700:0;
+    const ignition=clamp(age/.18)*Math.exp(-Math.max(0,age)*1.1);
+    impactLight.intensity=impact?ignition*10500+Math.sin(clamp(age/12)*Math.PI)*1700:0;
+    smoke.material.uniforms.time.value=Math.max(0,age-1.2);
+    smoke.material.uniforms.size.value=22-14*clamp((age-7)/9);
+    smoke.material.uniforms.origin.value.x+=Math.max(0,age-3)*1.6;
+    smoke.material.uniforms.tint.value.set('#463e3c').lerp(firelight,1-clamp((age-2)/6));
     impactLight.position.copy(sparks.material.uniforms.origin.value);impactLight.position.y=18;
     glow.intensity*=7;
     if(blast.visible){blast.material.opacity*=.45;blast.material.color.multiplyScalar(2.5);}

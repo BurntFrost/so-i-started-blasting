@@ -339,6 +339,10 @@
     "dist/assets/interstellar-craft.glb": {
       "sha256": "cba59c66d9e0f85a49ec34e87063509b2a7484c681ca73ca0acd2fcfa5a2869a",
       "bytes": 194236
+    },
+    "dist/assets/first-light.webp": {
+      "sha256": "d9b31c68bdb3fd72c7732200fd62c86528122640bb99e051aa61e4332d4a9cc6",
+      "bytes": 92934
     }
   }
 }

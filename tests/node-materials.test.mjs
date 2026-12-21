@@ -43,6 +43,25 @@ for(const forceWebGL of [false,true])test(`raw fragment depth uses rasterized ${
   });
 });
 
+test('WebGPU keeps the animated alpha cut without nested WGSL swizzles',t=>{
+  const {render}=cpuRenderer(false),scene=new THREE.Scene();
+  const source=new THREE.MeshStandardMaterial({alphaHash:true});
+  const object=new THREE.Mesh(new THREE.PlaneGeometry(),source);
+  scene.add(object);
+  const adapter=createNodeMaterialAdapter(render,{});
+  t.after(()=>{adapter.dispose();object.geometry.dispose();source.dispose();});
+  adapter.render(scene,()=>{
+    const builder=render.backend.createNodeBuilder(object,render);
+    builder.scene=scene;builder.camera=new THREE.PerspectiveCamera();builder.build();
+    assert.match(builder.fragmentShader,/interleavedGradientNoise/);
+    assert.match(builder.fragmentShader,/discard/);
+    assert.doesNotMatch(builder.fragmentShader,/\.xy\.[xy]/);
+    source.opacity=.4;
+    assert.equal(object.material.opacity,.4);
+  });
+  assert.equal(object.material,source);
+});
+
 for(const forceWebGL of [false,true])for(const points of [false,true])test(`${points?'standard points':'raw shader'} fetches opaque depth as an integer texel in ${forceWebGL?'GLSL':'WGSL'}`,t=>{
   const {render,canvas}=cpuRenderer(forceWebGL),depthMap=new THREE.DepthTexture(128,128,THREE.FloatType);
   depthMap.isRenderTargetTexture=true;
@@ -84,6 +103,7 @@ for(const forceWebGL of [false,true])for(const points of [false,true])test(`${po
       assert.doesNotMatch(shader,/textureSize\([^)]*\)\s*-\s*uvec/,
         'GLSL textureSize returns signed integers; bounds arithmetic must cast dimensions first');
     }else{
+      if(points)assert.doesNotMatch(builder.vertexShader,/\.zw\.y/);
       const depthName=shader.match(/var (\w+) : texture_depth_2d/)[1];
       assert.match(shader,new RegExp(`textureLoad\\( ${depthName},`));
       assert.doesNotMatch(shader,new RegExp(`textureSample(?:Level)?\\( ${depthName},`));
