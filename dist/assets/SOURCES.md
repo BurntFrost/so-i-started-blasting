@@ -1,5 +1,15 @@
 # Cinema environment and surface assets
 
+## Stereo soundtrack, 2026-12-21
+
+All 60 files under `audio/` were replaced in this pass. Earlier audio entries below
+describe retired versions. See [score and production details](../../docs/film-audio.md).
+The source is `tools/score-cinema.py`. Original musical figures, synthesized instruments,
+filtered noise, seeded particle impacts and stereo convolution provide the 15 beds,
+44 event sounds and one instrumental ident. No film recordings, sample libraries,
+generative model outputs or third-party compositions are used in this score.
+FFmpeg encodes the 44.1 kHz stereo mix as 128 kbit/s MP3. The set totals 10,197,064 bytes.
+
 ## Original Armageddon fracture geometry, 2026-10-30
 
 `dist/armageddon-geometry.js` contains original static mesh data generated with
