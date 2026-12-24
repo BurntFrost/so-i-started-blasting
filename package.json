@@ -28,8 +28,8 @@
     "three": "0.186.1"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "es-module-lexer": "3.0.2",
+    "@playwright/test": "1.66.1",
+    "es-module-lexer": "3.0.6",
     "esbuild": "0.28.2",
     "stats-gl": "4.2.3"
   }
